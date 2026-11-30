@@ -29,8 +29,8 @@ logs/
 application-local.yml
 application-prod.yml
 
-# ===== 前端（如果前端在同一仓库） =====
-frontend/node_modules/
+# ===== 前端依赖与构建产物（node_modules 必须忽略，dist 可提交用于部署） =====
+**/node_modules/
 frontend/dist/
 frontend/package-lock.json
 !**/package.json
@@ -39,7 +39,7 @@ frontend/package-lock.json
 **/*.tar
 
 # ===== 不上传到作品集的内容 =====
-files/
+# files/ 现在存放商品图片，部署需要，改为提交
 uml/
 *.bak
 *.tmp

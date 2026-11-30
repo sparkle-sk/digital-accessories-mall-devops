@@ -48,7 +48,8 @@ public class FileController {
             return Result.error("文件上传错误");
         }
 
-        String url = fileBaseUrl + ":" + port + "/files/download/" + fileName;
+        // 同源相对地址：前端 /api 走 Nginx 代理到后端，避免写死 localhost 或端口
+        String url = "/api/files/download/" + fileName;
 
         // 手动上传时保存文件信息
         if ("manual".equals(type)) {
@@ -81,7 +82,8 @@ public class FileController {
 //      文件下载
     @GetMapping("/download/{fileName}")
     public void download(@PathVariable String fileName, HttpServletResponse response) {
-        response.setHeader("Content-Disposition", "attachment;filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
+        // 用 inline 让浏览器直接显示图片，而不是弹出下载框
+        response.setHeader("Content-Disposition", "inline;filename=" + URLEncoder.encode(fileName, StandardCharsets.UTF_8));
         String realFilePath = filePath + fileName;
         try {
             byte[] bytes = FileUtil.readBytes(realFilePath);
